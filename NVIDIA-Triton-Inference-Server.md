@@ -17,3 +17,7 @@ Deploy Triton with settings:
 ```
 helm install neubla-vision ./deploy/k8s-onprem
 ```
+
+## References
+
+* https://github.com/triton-inference-server/server/tree/main/deploy/k8s-onprem
