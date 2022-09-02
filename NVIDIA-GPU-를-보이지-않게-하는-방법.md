@@ -8,7 +8,10 @@ echo 1 > /sys/bus/pci/devices/0000:XX:00.0/remove
 
 > where XX is the address shown as the bus id in nvidia-smi. If that works, then you could drop it into rc.local or its systemd equivalent to remove it after boot
 
-Ref. https://forums.developer.nvidia.com/t/how-to-disable-one-of-the-gpus/37356/12
+### References
+ 
+* https://forums.developer.nvidia.com/t/how-to-disable-one-of-the-gpus/37356/12
+* https://kyumdoctor.co.kr/18
 
 하지만 이미 GPU가 정상이 아닌 상태이기 때문에 의도대로 작동하지는 않는다. usage count 가 non-zero 인 상태에서 디바이스를 제거할 수 없다는 에러가 발생한다.
 
