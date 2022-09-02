@@ -11,7 +11,7 @@ echo 1 > /sys/bus/pci/devices/0000:XX:00.0/remove
 ### References
  
 * https://forums.developer.nvidia.com/t/how-to-disable-one-of-the-gpus/37356/12
-* https://kyumdoctor.co.kr/18
+
 
 하지만 이미 GPU가 정상이 아닌 상태이기 때문에 의도대로 작동하지는 않는다. usage count 가 non-zero 인 상태에서 디바이스를 제거할 수 없다는 에러가 발생한다.
 
@@ -19,7 +19,7 @@ echo 1 > /sys/bus/pci/devices/0000:XX:00.0/remove
 
 ## 환경변수 이용
 
-Ref. https://developer.nvidia.com/blog/cuda-pro-tip-control-gpu-visibility-cuda_visible_devices/
+
 
 `CUDA_VISIBLE_DEVICES` 를 사용. 예를 들어 `CUDA_VISIBLE_DEVICES=0,1,3` 하면 2번 GPU는 보이지 않게 할 수 있다는 것인데... 
 
@@ -44,6 +44,10 @@ Type "help", "copyright", "credits" or "license" for more information.
 
 `CUDA_VISIBLE_DEVICES` 설정에 따라 `device_count()`의 결과가 다르다. **하지만 역시 GPU 카드가 정상이 아닐 때에는 작동하지 않는다.**
 
+### References
+
+* https://developer.nvidia.com/blog/cuda-pro-tip-control-gpu-visibility-cuda_visible_devices/
+* https://kyumdoctor.co.kr/18
 
 ## TODO
 
