@@ -1,4 +1,4 @@
-<스크럼과 XP: 애자일 최전선에서 일군 성공 무용담> 이라는 제목으로 번역된 <Scrum and XP from the Trenches> 라는 책의 내용을 요약해 본다.
+[<스크럼과 XP: 애자일 최전선에서 일군 성공 무용담>](https://blog.insightbook.co.kr/2009/05/01/%EC%8A%A4%ED%81%AC%EB%9F%BC%EA%B3%BC-xp-%EC%95%A0%EC%9E%90%EC%9D%BC-%EC%B5%9C%EC%A0%84%EC%84%A0%EC%97%90%EC%84%9C-%EC%9D%BC%EA%B5%B0-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%84%B1%EA%B3%B5-%EB%AC%B4/) 이라는 제목으로 번역된 [Scrum and XP from the Trenches]() 라는 책의 내용을 요약해 본다.
 
 ## 데모
 
