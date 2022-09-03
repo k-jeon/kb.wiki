@@ -51,4 +51,4 @@ Type "help", "copyright", "credits" or "license" for more information.
 
 ## TODO
 
-* [ ] 제목을 어떻게 좀 잘 고쳐보자
+* [x] 제목을 어떻게 좀 잘 고쳐보자
