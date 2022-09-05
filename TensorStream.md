@@ -1,4 +1,4 @@
-TensorStream is a C++ library for real-time video streams (e.g., RTMP) decoding to CUDA memory which supports some additional features:
+TensorStream is a C++ library for real-time video streams (e.g., RTMP) decoding to [CUDA](https://github.com/k-jeon/kb/wiki/CUDA) memory which supports some additional features:
 * CUDA memory conversion to ATen Tensor for using it via Python in PyTorch Deep Learning models
 * Detecting basic video stream issues related to frames reordering/loss
 * Video Post Processing (VPP) operations: downscaling/upscaling, crops, color conversions, etc.
