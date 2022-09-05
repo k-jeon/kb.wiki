@@ -4,7 +4,6 @@ lesstif.com 에 워낙 잘 정리되어 있는 내용이지만, 매번 검색하
 
 ```
 rsync -avzh /home/gildong.hong/ <remote-ip-address>:/remote/home/gildong.hong
-rsync -e 'ssh -p 3023' -avzh /home/kyungho.jeon/ leaders.myds.me:/raid/home/kyungho.jeon
 ```
 
 Source 에 trailing slash (`/`) 가 있느냐 없느냐에 따라 behavior가 다르다. 위의 예에서 보듯, source에 trailing slash가 없었다면 `/raid/home/gildong.hong/gildong.hong` 이라는 directory가 생길 수 있다.
