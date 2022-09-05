@@ -1,4 +1,4 @@
-https://tensorstream.argus-ai.com/#pytorch-example
+https://tensorstream.argus-ai.com/
 
 TensorStream is a C++ library for real-time video streams (e.g., RTMP) decoding to [CUDA](https://github.com/k-jeon/kb/wiki/CUDA) memory which supports some additional features:
 * CUDA memory conversion to ATen Tensor for using it via Python in PyTorch Deep Learning models
