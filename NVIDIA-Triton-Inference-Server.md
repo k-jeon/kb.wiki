@@ -5,7 +5,13 @@
 * Cloud, data center, edge, 임베디드 등 다양한 환경의 inference에서 사용할 수 있다
 * NVIDIA GPU 뿐 아니라 x86/ARM CPU, AWS Inferentia 역시 지원
 
+## Backend API
 
+> A Triton *backend* is the implementation that executes a model. A backend can be a wrapper around a deep-learning framework, like PyTorch, TensorFlow, TensorRT or ONNX Runtime. Or a backend can be custom C/C++ logic performing any operation (for example, image pre-processing).
+
+### References
+
+* https://github.com/triton-inference-server/backend
 
 
 ## Deployment
