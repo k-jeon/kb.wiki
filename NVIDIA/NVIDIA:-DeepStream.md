@@ -4,54 +4,75 @@
 
 ### Installation
 
-* Click **Download DeepStream** on [Get Started with NVIDIA DeepStream SDK](https://developer.nvidia.com/deepstream-getting-started)
-* [Download .deb](https://developer.nvidia.com/deepstream-6.1_6.1.1-1_amd64.deb)
+Follow the instruction for [dGPU Setup for Ubuntu](https://docs.nvidia.com/metropolis/deepstream/dev-guide/text/DS_Quickstart.html#dgpu-setup-for-ubuntu)
 
+* [x] Install dependencies
+    ```
+    sudo apt install \
+    libssl1.1 \
+    libgstreamer1.0-0 \
+    gstreamer1.0-tools \
+    gstreamer1.0-plugins-good \
+    gstreamer1.0-plugins-bad \
+    gstreamer1.0-plugins-ugly \
+    gstreamer1.0-libav \
+    libgstreamer-plugins-base1.0-dev \
+    libgstrtspserver-1.0-0 \
+    libjansson4 \
+    libyaml-cpp-dev \
+    gcc \
+    make \
+    git \
+    python3
+    ```
+* [x] Install CUDA toolkit
+  - 다음과 같이 설치한다. 설치할 컴포넌트들을 선택할 수 있는 화면이 나오는데, 이 때 Driver는 이미 설치되어 있으므로 선택을 해제해야 한다.
+    ```
+    wget https://developer.download.nvidia.com/compute/cuda/11.7.1/local_installers/cuda_11.7.1_515.65.01_linux.run
+    sudo sh ./cuda_11.7.1_515.65.01_linux.run
+    ===========
+    = Summary =
+    ===========
 
-```
-kyungho.jeon@dev-00:~/Downloads$ sudo dpkg -i deepstream-6.1_6.1.1-1_amd64.deb
-[sudo] password for kyungho.jeon:
-Selecting previously unselected package deepstream-6.1.
-(Reading database ... 269433 files and directories currently installed.)
-Preparing to unpack deepstream-6.1_6.1.1-1_amd64.deb ...
-Unpacking deepstream-6.1 (6.1.1-1) ...
-dpkg: dependency problems prevent configuration of deepstream-6.1:
- deepstream-6.1 depends on cuda-cudart-11-7; however:
-  Package cuda-cudart-11-7 is not installed.
- deepstream-6.1 depends on cuda-cudart-dev-11-7; however:
-  Package cuda-cudart-dev-11-7 is not installed.
- deepstream-6.1 depends on libnpp-11-7; however:
-  Package libnpp-11-7 is not installed.
- deepstream-6.1 depends on libnpp-dev-11-7; however:
-  Package libnpp-dev-11-7 is not installed.
- deepstream-6.1 depends on libgstreamer1.0-dev (>= 1.14.1); however:
-  Package libgstreamer1.0-dev is not installed.
- deepstream-6.1 depends on libgstreamer-plugins-base1.0-dev (>= 1.14.1); however:
-  Package libgstreamer-plugins-base1.0-dev is not installed.
- deepstream-6.1 depends on libnvinfer8 (>= 8.0.0); however:
-  Package libnvinfer8 is not installed.
- deepstream-6.1 depends on libnvinfer-dev (>= 8.0.0); however:
-  Package libnvinfer-dev is not installed.
- deepstream-6.1 depends on libnvparsers8 (>= 8.0.0); however:
-  Package libnvparsers8 is not installed.
- deepstream-6.1 depends on libnvparsers-dev (>= 8.0.0); however:
-  Package libnvparsers-dev is not installed.
- deepstream-6.1 depends on libnvonnxparsers8 (>= 8.0.0); however:
-  Package libnvonnxparsers8 is not installed.
- deepstream-6.1 depends on libnvonnxparsers-dev (>= 8.0.0); however:
-  Package libnvonnxparsers-dev is not installed.
- deepstream-6.1 depends on libnvinfer-plugin8 (>= 8.0.0); however:
-  Package libnvinfer-plugin8 is not installed.
- deepstream-6.1 depends on libnvinfer-plugin-dev (>= 8.0.0); however:
-  Package libnvinfer-plugin-dev is not installed.
- deepstream-6.1 depends on libyaml-cpp-dev (>= 0.6.2); however:
-  Package libyaml-cpp-dev is not installed.
+    Driver:   Not Selected
+    Toolkit:  Installed in /usr/local/cuda-11.7/
 
-dpkg: error processing package deepstream-6.1 (--install):
- dependency problems - leaving unconfigured
-Errors were encountered while processing:
- deepstream-6.1
-```
+    Please make sure that
+    -   PATH includes /usr/local/cuda-11.7/bin
+    -   LD_LIBRARY_PATH includes /usr/local/cuda-11.7/lib64, or, add /usr/local/cuda-11.7/lib64 to /etc/ld.so.conf and run ldconfig as root
+
+    To uninstall the CUDA Toolkit, run cuda-uninstaller in /usr/local/cuda-11.7/bin
+    ***WARNING: Incomplete installation! This installation did not install the CUDA Driver. A driver of version at least 515.00 is required for CUDA 11.7 functionality to work.
+    To install the driver using this installer, run the following command, replacing <CudaInstaller> with the name of this run file:
+        sudo <CudaInstaller>.run --silent --driver
+
+    Logfile is /var/log/cuda-installer.log
+    ```
+
+* [x] Install TensorRT 8.4.x
+  - [Download TensorRT](https://docs.nvidia.com/deeplearning/tensorrt/install-guide/index.html#downloading)
+  ```
+  os="ubuntu2004"
+  tag="cuda11.6-trt8.4.2.4-ga-20220720"
+  sudo dpkg -i nv-tensorrt-repo-${os}-${tag}_1-1_amd64.deb
+  sudo apt-key add /var/nv-tensorrt-repo-${os}-${tag}/*.pub
+
+  sudo apt-get update
+  sudo apt-get install tensorrt
+
+  python3 -m pip install numpy
+  sudo apt-get install python3-libnvinfer-dev
+
+  # TensorFlow
+  python3 -m pip install protobuf
+  sudo apt-get install uff-converter-tf
+
+  # If you would like to run the samples that require ONNX `graphsurgeon` or
+  # use the Python module for your own project, run:
+  python3 -m pip install numpy onnx
+  sudo apt-get install onnx-graphsurgeon
+  ```
+* [x] Install DeepStream 6.1.1 ([Download .deb](https://developer.nvidia.com/deepstream-6.1_6.1.1-1_amd64.deb)) 
 
 
 ### Sample Applications
