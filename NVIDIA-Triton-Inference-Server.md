@@ -62,3 +62,5 @@ curl ${REMOTE_HOST}:${REMOTE_PORT}/v2/models/${MODEL_NAME}[/versions/${MODEL_VER
 ```
 curl ${REMOTE_HOST}:${REMOTE_PORT}/v2/model/${MODEL_NAME}[/versions/${MODEL_VERSION}]
 ```
+
+`curl` 대신 [httpie](https://httpie.io/) 를 사용하면 더 보기 좋은 결과를 볼 수 있다.
