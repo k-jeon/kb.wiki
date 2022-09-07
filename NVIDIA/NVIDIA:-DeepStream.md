@@ -74,8 +74,19 @@ Follow the instruction for [dGPU Setup for Ubuntu](https://docs.nvidia.com/metro
   ```
 * [x] Install DeepStream 6.1.1 ([Download .deb](https://developer.nvidia.com/deepstream-6.1_6.1.1-1_amd64.deb)) 
 
-
 ### Sample Applications
 
-* Let's go to [DeepStream Python Apps](https://github.com/NVIDIA-AI-IOT/deepstream_python_apps)
-
+* [DeepStream Python Apps](https://github.com/NVIDIA-AI-IOT/deepstream_python_apps)
+  - `sudo apt install python-gi-dev`
+  - Installing the bindings
+    - `pip3 install ./pyds-1.1.4-py3-none*.whl`
+  - `git clone git@github.com:NVIDIA-AI-IOT/deepstream_python_apps.git`
+  - `git submodule update --init`
+    ```
+    cd apps/deepstream-test1
+    python3 deepstream_test_1.py <input .h264 file>
+    ```
+  - DeepStream이 IOT 솔루션이여서인지, DeepStream이 설치된 위치 아래에 예제 코드가 위치하는 것을 가정하고 있음
+    - `/opt/nvidia/deepstream/deepstream/sources` 아래에 위의 app 예제 repo를 clone해야 함
+    - pretrained model의 위치 때문인 것 같은데, 왜 config로 뺄 수 없는 것일까?
+* Triton Inference Server와는 어떻게 연동되는지?
