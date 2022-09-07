@@ -6,10 +6,14 @@
 
 # NVIDIA
 
+<details>
+
 * [[CUDA]]
 * [[NVIDIA-Triton-Inference-Server]]
 * [[How-to-disable-one-of-NVIDIA-GPUs]]
 * [[TensorStream]]
+
+</details>
 
 # Tools
 
