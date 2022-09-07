@@ -18,6 +18,7 @@
 # Tools
 
 * [[How-to-use-rsync]]
+* [[X2Go]]
 
 # ML
 
