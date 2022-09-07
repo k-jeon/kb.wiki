@@ -37,3 +37,28 @@ helm install neubla-vision ./deploy/k8s-onprem
 ### References
 
 * https://github.com/triton-inference-server/server/tree/main/deploy/k8s-onprem
+
+## Test
+
+Model이 Deploy 되었다면 `curl` 을 이용하여 상태를 확인할 수 있다. Triton Inference Serve는 [predict API v2](https://github.com/kserve/kserve/blob/master/docs/predict-api/v2/required_api.md)를 따른다.
+
+서버가 살아있는지:
+
+```
+curl ${REMOTE_HOST}:${REMOTE_PORT}/v2/health/live
+curl ${REMOTE_HOST}:${REMOTE_PORT}/v2/health/ready
+```
+
+모델의 상태는:
+
+```
+curl ${REMOTE_HOST}:${REMOTE_PORT}/v2/models/${MODEL_NAME}[/versions/${MODEL_VERSION}]/ready
+```
+
+`200 OK` 가 오면 정상.
+
+모델의 metadata는:
+
+```
+curl ${REMOTE_HOST}:${REMOTE_PORT}/v2/model/${MODEL_NAME}[/versions/${MODEL_VERSION}]
+```
