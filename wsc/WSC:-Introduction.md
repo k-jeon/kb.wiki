@@ -156,8 +156,28 @@ The hardware implementation of a WSC differs significantly from one installation
 
 ### Storage
 
+* Disk 와 Flash SSD는 WSC storage system의 building block
+* 많은 수의 application에 durable storage를 제공하기 위해, 이 디바이스들은 data center network에 연결되어 있고, 복잡한 분산 시스템에 의해 관리됨
+* DAS vs NAS
+  * DAS 가 하드웨어 비용을 낮추고 네트워크 utilization 높임
+  * NAS 는 deployment 를 간단하게 하고 higer QoS 제공 (컴퓨팅 잡으로부터의 interference를 피함)
+* desktop class HDD 사용
+* global optima 에 맞게 최적화 필요
+  * key metrics: bandwidth, capacity, IOPS, tail latency, and TCP
+* API
+  * storage device 만 관리하는 게 아니라 unstructured/structured API 제공
+  * BigTable, Dynamo, Spanner
+
+<!--
 Disks and Flash SSDs are the building blocks of today's WSC storage system. To provide durable storage to a large number of applications, these devices are connected to the data center network and managed by sophisticated distributed systems. WSC system designers need to make several tradeoffs based on their requirements. For example, should the disks and SSDs be connected directly to compute servers (Directly Attached Storage, or DAS) or disaggregated as part of Network Attached Storage (NAS)? While DAS can reduce hardware costs and improve network utilization (the network port is dynamically shared between compute and storage tasks), the NAS approach tends to simplify deployment and provide higher QoS to avoid performance interference from compute jobs. Also, WSCs, including Google's, deploy desktop-class disk drives (or their close cousins, nearline drives) instead of enterprise-grade disks to save costs. Overall, storage devices in WSCs, should aim at an aggregated view of the global optima across key metrics, including bandwidth, IOPS, capacity, tail latency, and TCO.
 
 Distributed storage systems not only manage storage devices, but also provide unstructured and structured APIs for application developers. Google's Google File System (GFS), and later Colossus and its Cloud cousin GCS, are examples of unstructured WSC storage systems that use space-efficient Reed-Solomon codes and fast reconstruction for high availability. Google's BigTable and Amazon's Dynamo are examples of structured WSC storage that provides database-like functionality but with weaker consistency models. To simplify developers' tasks, newer generations of structured storage systems such as Spanner provide an SQL-like interface and strong consistency models.
+-->
+
+### Networking Fabrics
+
+### Buildings and Infrastructure
+
+### Power Usage
 
 
