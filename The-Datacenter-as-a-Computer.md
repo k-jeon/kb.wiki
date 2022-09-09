@@ -8,5 +8,5 @@
 
 ## ToC
 
-* [Chapter 1. Introduction](wsc/intro.md)
+* [[WSC:-Introduction]]
 * [Chapter 2. Workloads and Software Infrastructure]()
