@@ -176,8 +176,42 @@ Distributed storage systems not only manage storage devices, but also provide un
 
 ### Networking Fabrics
 
+* Choosing a network fabric for WSCs involves a trade-off between speed, scale, and cost
+* Commodity switch: 48 ports, 40-100 Gbps Ethernet -> each rack
+  * 40 servers, 8 uplinks
+  * 5:1 oversubscription: 8-20 Gbps per server uplink bandwidth
+* cluster-level bandwidth < rack-level bandwidth
+* programmers needs to exploit rack-level networking locality
+* More money can remove some of the cluster-level networking bottlenecks
+  * Infiniband interconnects typically scale to a few thousand ports but can cost much more than commodity Ethernet on a per port basis
+* No single correct answer: spend more on networking vs. additional server and storage
+
 ### Buildings and Infrastructure
+
+* 지금까지 이야기한 것: compute, storage, network
+  * CPU, Memory, disk, and NIC in a PC 에 해댱
+* PC에는 그 외에 power supply, motherboard, chassis 같은 다른 중요한 컴포넌트들이 있음
+* WSC에서는 Power delivery, cooling, building infrastructure
+* Building design이 WSC의 가용성과 업타임에 큰 영향을 줄 수 있음 (Chapter 4)
+* 전력 공급 설계도 세밀하게 해야 함. 수천 가구에서 사용하는 전력량에 맞먹음.
+* Heat
+  * heat-exchange loop: 
+    * circulated air cooled by fan coils on the data center floor
+    * heat exchangers and chiller units
+    * cooling tower that interact with the external environment
+* building design, delivery of input energy, removal of waste heat -> significant fraction of data center cost
 
 ### Power Usage
 
+* CPUs are the dominant energy consumer in WSCs
+* 이 책의 첫 판에서는 메모리의 에너지 사용량이 CPU 와 비슷해진다고 했으나...
+  * Thermal management 의 발전으로 CPU가 최대 성능에 가깝게 동작하게 됨
+  * FBDIMM 에서 DDR3 와 DDR4 로 바뀌면서 energy management 좋아짐
+  * today's systems have a higher ratio of CPU performance per gigabytes of DRAM
+
+### Handling failures and repairs
+
+* Scale 이 크다 보니 component faults 에 대한 대응을 software에서 해야 함
+* Disk drive의 경우 연간 4%의 failure rate
+* 1년에 서버 리스타트는 평균 1.2 에서 16회
 
