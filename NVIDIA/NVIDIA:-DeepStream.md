@@ -89,4 +89,20 @@ Follow the instruction for [dGPU Setup for Ubuntu](https://docs.nvidia.com/metro
   - DeepStream이 IOT 솔루션이여서인지, DeepStream이 설치된 위치 아래에 예제 코드가 위치하는 것을 가정하고 있음
     - `/opt/nvidia/deepstream/deepstream/sources` 아래에 위의 app 예제 repo를 clone해야 함
     - pretrained model의 위치 때문인 것 같은데, 왜 config로 뺄 수 없는 것일까?
-* Triton Inference Server와는 어떻게 연동되는지?
+      - 각 예제 app 의 디렉토리에 가면 config 파일이 있고, 거기에 model에 대한 경로가 있다
+```
+WARNING: ../nvdsinfer/nvdsinfer_model_builder.cpp:1454 Serialize engine failed because of file path: /opt/nvidia/deepstream/deepstream-6.1/samples/models/Primary_Detector/resnet10.caffemodel_b1_gpu0_int8.engine opened error
+0:00:22.693525129 885645      0x34f0d50 WARN                 nvinfer gstnvinfer.cpp:643:gst_nvinfer_logger:<primary-inference> NvDsInferContext[UID 1]: Warning from NvDsInferContextImpl::buildModel() <nvdsinfer_context_impl.cpp:1950> [UID = 1]: failed to serialize cude engine to file: /opt/nvidia/deepstream/deepstream-6.1/samples/models/Primary_Detector/resnet10.caffemodel_b1_gpu0_int8.engine
+INFO: ../nvdsinfer/nvdsinfer_model_builder.cpp:610 [Implicit Engine Info]: layers num: 3
+0   INPUT  kFLOAT input_1         3x368x640
+1   OUTPUT kFLOAT conv2d_bbox     16x23x40
+2   OUTPUT kFLOAT conv2d_cov/Sigmoid 4x23x40
+
+0:00:22.749075330 885645      0x34f0d50 INFO                 nvinfer gstnvinfer_impl.cpp:328:notifyLoadModelStatus:<primary-inference> [UID 1]: Load new model:dstest1_pgie_config.txt sucessfully
+Frame Number=0 Number of Objects=7 Vehicle_count=5 Person_count=0
+0:00:22.876109650 885645      0x25266a0 WARN                 nvinfer gstnvinfer.cpp:2300:gst_nvinfer_output_loop:<primary-inference> error: Internal data stream error.
+0:00:22.876119169 885645      0x25266a0 WARN                 nvinfer gstnvinfer.cpp:2300:gst_nvinfer_output_loop:<primary-inference> error: streaming stopped, reason not-negotiated (-4)
+Error: gst-stream-error-quark: Internal data stream error. (1): gstnvinfer.cpp(2300): gst_nvinfer_output_loop (): /GstPipeline:pipeline0/GstNvInfer:primary-inference:
+streaming stopped, reason not-negotiated (-4)
+Frame Number=1 Number of Objects=7 Vehicle_count=5 Person_count=0
+```
