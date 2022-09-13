@@ -64,3 +64,19 @@ This section summarizes the inputs, outputs, and communication facilities of the
     * NvDsInferSegmentatioMeta
     * NvDsInferTensorMeta
 
+## Gst-nvinferserver Configuration File Specifications
+
+The Gst-nvinferserver configuration file uses prototxt format described in:
+https://developers.google.com/protocol-buffers
+
+The protobuf message structures of this configuration file are defined by `nvdsinferserver_plugin.proto` and `nvdsinferserver_config.proto`. All the basic data-type values are set to 0 or false from protobuf's guide. Map, arrays and oneof are set to empty by default. See more details for each message definition.
+
+* The message PluginControl in `nvdsinferserver_plugin.proto` is the entry point for this config-file.
+* The message InferenceConfig configures the low-level settings for `libnvds_infer_server`.
+* The message PluginControl::InputControl configures the input buffers, objects filtering policy for model inference.
+* The message PluginControl::OutputControl configures inference output policy for detections and raw tensor metadata.
+* The message BackendParams configures backend input/output layers and Triton settings in InferenceConfig.
+* The message PreProcessParams configures network preprocessing information in InferenceConfig
+* The message PostProcessParams configures the output tensor parsing methods such as detection, classification, segmentation and others in InferenceConfig.
+* There are also other messages (e.g. CustomLib, ExtraControl) and enum types (e.g. MediaFormat, TensorOrder, ...) defined in the proto fiel for miscellaneous settings for InferenceConfig and PluginControl.
+
