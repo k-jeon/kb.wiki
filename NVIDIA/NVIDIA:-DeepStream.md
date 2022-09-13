@@ -126,3 +126,41 @@ RTSP 입력을 받아 추론 결과를 (입힌 영상을) 다시 RTSP 로 내보
 
 여기서 NVInferserver란... [`Gst-nvinferserver`](https://docs.nvidia.com/metropolis/deepstream/dev-guide/text/DS_plugin_gst-nvinferserver.html) plugin 이다. 
 
+### Running DeepStream as a Container
+
+https://catalog.ngc.nvidia.com/orgs/nvidia/containers/deepstream
+
+#### Prerequisites
+
+1. nvidia-docker
+2. NVIDIA display driver version 515.65+
+
+#### Pull the container
+
+#### Run the container
+
+To run the container
+
+1. Allow external applications to connect to the host's X display:
+    ```
+    xhost +
+    ```
+2. Run the docker container (use the desired container tag in the command line below):
+
+    ```
+    docker run --gpus all -it --rm --net=host --privileged \
+        -v /tmp/.X11-unix:/tmp/.X11-unix \
+        -v /home/kyungho.jeon/.Xauthority:/root/.Xauthority \
+        -e DISPLAY=$DISPLAY \
+        -w /opt/nvidia/deepstream/deepstream-6.1 nvcr.io/nvidia/deepstream:6.1.1-samples
+    ```
+
+    Note that the command mounts the host's X11 display in the guest filesystem to render output videos.
+
+    For the list of containers, please see [A Docker Container for dGPU](https://docs.nvidia.com/metropolis/deepstream/dev-guide/text/DS_docker_containers.html#a-docker-container-for-dgpu)
+
+3. Additional Installations to use all DeepStreamSDK Features within the docker container.
+
+  ```
+  /opt/nvidia/deepstream/deepstream/user_additional_install.sh
+  ```
