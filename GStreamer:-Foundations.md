@@ -4,4 +4,4 @@ An *elements* is the most important class of objects in GStreamer. You will usua
 
 ## Pads
 
-*Pads* are an element's input and output, where you can connect other elements. They are used to negotiate links and data flow between elements in GStreamer. 
+*Pads* are an element's input and output, where you can connect other elements. They are used to negotiate links and data flow between elements in GStreamer. A pad can be viewed as a "plug" or "port" on an element where links may be made with other elements, and through which data can flow to or from those elements. Pads have specific data handling capabilities: a pad can restrict the type of data that flows through it. Links are only allowed between two pads when the allowed data types (capabilities) or the two pads are compatible. Data types are negotiated between pads using a process called *caps negotiation*. Data types are described by `GstCaps`.
