@@ -34,3 +34,4 @@ All the interface implementations for the models must go into a single independe
 
 ## Custom Output Parsing
 
+For detectors, you must write a library that can parse the bounding box coordinates and the object class from the output layers. For classifiers, the library must parse the object attributes from the output layers. For example, in segmentation models, the library must parse the bounding box, object class, and the mask from the output layers. You can find example code and makefile in the source directory in `sources/libs/nvdsinfer_customparser`. The generated library path and the function name must be specified with the configuration parameters as mentioned in the section Custom Model. The README file in `sources/libs/nvdsinfer_customparser` has an example of how to use this custom parser. 
