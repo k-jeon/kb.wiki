@@ -15,8 +15,8 @@ MUNGE는 일종의 인증 서비스이다.
 1. 준비
     * `munge` 라는 시스템 어카운트를 만든다. 로그인이 되지 않게 하기 위해 기본 shell을 `/usr/sbin/nologin` 으로 한다.
     * 클러스터에 포함된 노드들의 사용자 어카운트를 만들 때, 노드간 UID와 GID가 일치해야 한다.
-    * 노드들의 시스템 clock을 동기화한다. 보통 5분 이내로만 동기화되면 된다. (아마도 head node에 NTP 서버를 설치하고, 클러스터에 있는 다른 노드이 head node와 동기화 하는 것이 좋을 것 같다.)
- 
+    * 노드들의 시스템 clock을 동기화한다. 보통 5분 이내로만 동기화되면 된다. (아마도 head node에 NTP 서버를 설치하고, 클러스터에 있는 다른 노드들이 head node와 동기화 하는 것이 좋을 것 같다.)
+
 2. 의존성 소프트웨어 설치
     * [Libgcrypt](https://www.gnupg.org/software/libgcrypt/index.html) 또는 [OpenSSL](https://www.openssl.org/)
         * Libgcrypt 의 경우 Ubuntu에서는 `libgcrypt20-dev` 패키지를 설치하면 된다
