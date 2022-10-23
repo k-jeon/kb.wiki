@@ -44,7 +44,11 @@ MUNGE는 일종의 인증 서비스이다.
 
 또한 ownership과 permission을 적절히 설정해 주어야 한다. [Securing the installation](https://github.com/dun/munge/wiki/Installation-Guide#securing-the-installation)을 참조한다.
 
-5. 실행
+5. 설정
+    1. key 를 생성한다: `sudo -u munge /sbin/mungekey --verbose`
+    2. `/etc/munge/munge.key` 에 key가 잘 생성되었나 확인한다
+    3. `/etc/default/munge` 를 열어서 `OPTIONS` 가 있는 line을 comment out 한다. 
+6. 실행
 
 ```
 sudo systemctl start munge
