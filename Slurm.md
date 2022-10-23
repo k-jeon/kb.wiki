@@ -2,11 +2,11 @@
 
 ## 설치
 
-[Quickstart Guide](https://slurm.schedmd.com/quickstart_admin.html) 를 따른다.
+[Quickstart Guide](https://slurm.schedmd.com/quickstart_admin.html) 를 따른다. Slurm 을 설치하기 전 [MUNGE](https://github.com/dun/munge)를 설치해야 한다.
 
 ### MUNGE 설치
 
-Slurm 을 설치하기 전 [MUNGE](https://github.com/dun/munge)를 설치해야 한다. MUNGE는 일종의 인증 서비스이다.
+MUNGE는 일종의 인증 서비스이다.
 
 > is an authentication service for creating and validating user credentials. It is designed to be highly scalable for use in an HPC cluster environment. It provides a portable API for encoding the user's identity into a tamper-proof credential that can be obtained by an untrusted client and forwarded by untrusted intermediaries within a security realm. Clients within this realm can create and validate credentials without the use of root privileges, reserved ports, or platform-specific methods.
 
@@ -36,6 +36,8 @@ Slurm 을 설치하기 전 [MUNGE](https://github.com/dun/munge)를 설치해야
   $ make check
   $ sudo make install
 ```
+5. 실행
+
 
 ### Slurm 설치
 
