@@ -13,9 +13,9 @@ MUNGE는 일종의 인증 서비스이다.
 구체적인 설치 과정은 다음과 같이 [MUNGE Installation Guide](https://github.com/dun/munge/wiki/Installation-Guide) 를 따른다.
 
 1. 준비
-    * `munge` 라는 시스템 어카운트를 만든다. 로그인이 되지 않게 하기 위해 기본 shell을 `/usr/sbin/login` 으로 한다.
+    * `munge` 라는 시스템 어카운트를 만든다. 로그인이 되지 않게 하기 위해 기본 shell을 `/usr/sbin/nologin` 으로 한다.
     * 클러스터에 포함된 노드들의 사용자 어카운트를 만들 때, 노드간 UID와 GID가 일치해야 한다.
-    * 노드들의 시스템 clock을 동기화한다. 보통 5분 이내로만 동기화되면 된다. (아마도 head node에 NTP 서버를 설치하는 것이 좋을 것 같다.)
+    * 노드들의 시스템 clock을 동기화한다. 보통 5분 이내로만 동기화되면 된다. (아마도 head node에 NTP 서버를 설치하고, 클러스터에 있는 다른 노드이 head node와 동기화 하는 것이 좋을 것 같다.)
  
 2. 의존성 소프트웨어 설치
     * [Libgcrypt](https://www.gnupg.org/software/libgcrypt/index.html) 또는 [OpenSSL](https://www.openssl.org/)
@@ -36,8 +36,21 @@ MUNGE는 일종의 인증 서비스이다.
   $ make check
   $ sudo make install
 ```
+위 명령으로 빌드하면 다음과 같은 디렉토리를 만들어 주어야 한다.
+
+* `/etc/munge`
+* `/var/lib/munge`
+* `/run/munge`
+
+또한 ownership과 permission을 적절히 설정해 주어야 한다. [Securing the installation](https://github.com/dun/munge/wiki/Installation-Guide#securing-the-installation)을 참조한다.
+
 5. 실행
 
+```
+sudo systemctl start munge
+systemctl status munge
+```
+만약 정상적으로 시작되지 않는다면, `/var/log/munge/munged.log` 를 확인해 보자. 
 
 ### Slurm 설치
 
