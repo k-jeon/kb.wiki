@@ -37,6 +37,7 @@ IAP tunneling 으로 ssh 접속할 수 있는 GCP Compute Engine Instance에 연
 cloud compute ssh --zone <ZONE> <INSTANCE_NAME>  --tunnel-through-iap --project <PROJECT_NAME> --dry-run
 ```
 
+그 정보를 바탕으로 아래와 같은 항목을 `$HOME/.ssh/config` 에 추가한다.
 
 ```
 Host uk-00
@@ -63,5 +64,5 @@ ssh -L 8822:localhost:22 uk-00
 
 ## TODO
 
-* Teleport 와 연계해서 사용할 수 있을지?
-
+* (GCP IAP 가 아닐 경우) Teleport 와 연계해서 사용할 수 있을지?
+* Network Bandwidth 문제는 없는지?
