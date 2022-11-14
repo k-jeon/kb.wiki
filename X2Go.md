@@ -34,7 +34,7 @@ IAP tunneling 으로 ssh 접속할 수 있는 GCP Compute Engine Instance에 연
 아래 명령을 치면, 어떻게 ssh 명령을 만들 수 있는지 알려준다.
 
 ```
-cloud compute ssh --zone <ZONE> <INSTANCE_NAME>  --tunnel-through-iap --project <PROJECT_NAME> --dry-run
+gcloud compute ssh --zone <ZONE> <INSTANCE_NAME>  --tunnel-through-iap --project <PROJECT_NAME> --dry-run
 ```
 
 그 정보를 바탕으로 아래와 같은 항목을 `$HOME/.ssh/config` 에 추가한다.
