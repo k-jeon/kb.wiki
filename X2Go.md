@@ -15,7 +15,19 @@
 
 GNOME 을 사용하려고 하면 진행이 되지 않았었다. [xfce](https://linuxconfig.org/install-xfce-xubuntu-desktop-on-ubuntu-20-04-focal-fossa-linux) 를 설치하니까 잘 된다.
 
-[x2goserver](https://wiki.x2go.org/doku.php/doc:installation:x2goserver) 설치 방법을 참고할 것.
+```
+sudo apt-get install xfce4
+```
+
+Default display manager를 선택하라는 화면이 나오는데, `lightdm`을 선택한다.
+
+
+X2Go 서버 설치 (Ubuntu):
+
+```
+sudo apt-get install x2goserver x2goserver-xsession
+```
+([x2goserver](https://wiki.x2go.org/doku.php/doc:installation:x2goserver) 설치 방법을 참고할 것.)
 
 ## TODO
 
