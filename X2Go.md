@@ -29,6 +29,38 @@ sudo apt-get install x2goserver x2goserver-xsession
 ```
 ([x2goserver](https://wiki.x2go.org/doku.php/doc:installation:x2goserver) 설치 방법을 참고할 것.)
 
+IAP tunneling 으로 ssh 접속할 수 있는 GCP Compute Engine Instance에 연결할 때:
+
+아래 명령을 치면, 어떻게 ssh 명령을 만들 수 있는지 알려준다.
+
+```
+cloud compute ssh --zone <ZONE> <INSTANCE_NAME>  --tunnel-through-iap --project <PROJECT_NAME> --dry-run
+```
+
+
+```
+Host uk-00
+    User kyungho_jeon_neubla_com
+    HostName compute.2047194287923015544
+    IdentityFile /Users/kyungho.jeon/.ssh/google_compute_engine
+    CheckHostIP no
+    ProxyCommand /opt/homebrew/bin/python3 -S /Users/kyungho.jeon/tools/google-cloud-sdk/lib/gcloud.py compute start-iap-tunnel neubla-uk-dev-eu-we2-cin %p --listen-on-stdin --project=neubla-uk-001 --zone=europe-west2-c --verbosity=warning
+    ProxyUseFdpass no
+    CheckHostIP no
+    HashKnownHosts no
+    HostKeyAlias compute.2047194287923015544
+    IdentitiesOnly yes
+    StrictHostKeyChecking no
+    UserKnownHostsFile /Users/kyungho.jeon/.ssh/google_compute_known_hosts
+```
+
+
+Tunnel을 만든다.
+
+```
+ssh -L 8822:localhost:22 uk-00
+```
+
 ## TODO
 
 * Teleport 와 연계해서 사용할 수 있을지?
