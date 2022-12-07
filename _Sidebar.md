@@ -19,6 +19,7 @@
 
 * [[How-to-use-rsync]]
 * [[X2Go]]
+* [[Git]]
 
 # ML
 
