@@ -7,3 +7,18 @@ https://developer.nvidia.com/cuda-toolkit
 https://developer.nvidia.com/blog/even-easier-introduction-cuda/
 
 > CUDA C++ is just one of the ways you can create massively parallel applications with CUDA. It lets you use the powerful C++ programming language to develop high performance algorithms accelerated by thousands of parallel threads running on GPUs. Many developers have accelerated their computation- and bandwidth-hungry applications this way, including the libraries and frameworks that underpin the ongoing revolution in artificial intelligence known as [Deep Learning](https://developer.nvidia.com/deep-learning).
+
+## 설치하기
+
+Linux 기준으로도 여러가지 방법이 있는데, 서버 업체에서는 `run` 파일을 이용한 방법을 추천한다. 2022년 12월 11일 현재, CUDA 12.0 이 나와 있으나, DeepStream 을 실행할 수 있는 가장 낮은 버전인 11.7을 일단 설치하도록 한다. 필요한 기능이 있다면 그때 다시 더 높은 버전을 설치하는 것이 좋을 것 같다.
+
+```
+wget https://developer.download.nvidia.com/compute/cuda/11.7.1/local_installers/cuda_11.7.1_515.65.01_linux.run
+```
+
+서버가 배달되기 전에 이미 CUDA 설치가 되어 있을 것이다. 따라서 원래 있던 것은 먼저 삭제해야한다.
+
+```
+sudo nvidia-uninstall
+```
+
