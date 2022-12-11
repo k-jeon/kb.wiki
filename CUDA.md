@@ -22,3 +22,8 @@ wget https://developer.download.nvidia.com/compute/cuda/11.7.1/local_installers/
 sudo nvidia-uninstall
 ```
 
+설치 방법은 [NVIDIA의 공식 문서](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html)를 참고한다.
+
+
+
+
