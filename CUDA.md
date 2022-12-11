@@ -16,14 +16,29 @@ Linux 기준으로도 여러가지 방법이 있는데, 서버 업체에서는 `
 wget https://developer.download.nvidia.com/compute/cuda/11.7.1/local_installers/cuda_11.7.1_515.65.01_linux.run
 ```
 
+설치 방법은 [NVIDIA의 공식 문서](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html)를 참고한다.
+
+
+## Uninstall
+
 서버가 배달되기 전에 이미 CUDA 설치가 되어 있을 것이다. 따라서 원래 있던 것은 먼저 삭제해야한다.
+
+기존 CUDA를 삭제한다.
+
+```
+sudo /usr/local/cuda-X.Y/bin/cuda-uninstaller
+```
+
+디바이스 드라이버를 삭제한다.
 
 ```
 sudo nvidia-uninstall
 ```
 
-설치 방법은 [NVIDIA의 공식 문서](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html)를 참고한다.
+기존에 설치되어 있는 것이 Ubuntu 패키지 매니저로 설치되었다면 다음과 같이 삭제할 수 있다.
 
-
+```
+sudo apt-get --purge remove <package_name>          # Ubuntu
+```
 
 
