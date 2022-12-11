@@ -19,7 +19,7 @@ wget https://developer.download.nvidia.com/compute/cuda/11.7.1/local_installers/
 설치 방법은 [NVIDIA의 공식 문서](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html)를 참고한다.
 
 
-## Uninstall
+### Uninstall previous version
 
 서버가 배달되기 전에 이미 CUDA 설치가 되어 있을 것이다. 따라서 원래 있던 것은 먼저 삭제해야한다.
 
