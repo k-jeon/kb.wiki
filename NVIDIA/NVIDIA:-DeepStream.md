@@ -4,6 +4,13 @@
 
 ### Installation
 
+#### Prerequisites
+
+* NVIDIA driver 515.65.01 or later
+* TensorRT 8.4.1.5 or later
+
+서버 환경보다는 IoT, Embedded를 가정한 것 같다. container 를 만드는 것이 좋을 것 같다. (NGC에 컨테이너로 만들어 둔 것도 있었던 것으로 기억)
+
 Follow the instruction for [dGPU Setup for Ubuntu](https://docs.nvidia.com/metropolis/deepstream/dev-guide/text/DS_Quickstart.html#dgpu-setup-for-ubuntu)
 
 * [x] Install dependencies
