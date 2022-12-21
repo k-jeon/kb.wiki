@@ -158,10 +158,20 @@ To run the container
     docker run --gpus all -it --rm --net=host --privileged \
         -v /tmp/.X11-unix:/tmp/.X11-unix \
         -v /home/kyungho.jeon/.Xauthority:/root/.Xauthority \
+        -v /home/kyungho.jeon/git/nvidia/deepstream_python_apps:/opt/nvidia/deepstream/deepstream-6.1/sources/deepstream_python_apps \
+        -p 0.0.0.0:8554:8554 \
         -e DISPLAY=$DISPLAY \
         -w /opt/nvidia/deepstream/deepstream-6.1 nvcr.io/nvidia/deepstream:6.1.1-samples
     ```
 
+    ```
+    docker run --gpus all -it --rm --privileged \
+        -v /tmp/.X11-unix:/tmp/.X11-unix \
+        -v /home/kyungho.jeon/.Xauthority:/root/.Xauthority \
+        -p 0.0.0.0:28554:8554 \
+        -e DISPLAY=$DISPLAY \
+        -w /opt/nvidia/deepstream/deepstream-6.1 deepstream:6.1.1-neubla
+    ```
     Note that the command mounts the host's X11 display in the guest filesystem to render output videos.
 
     For the list of containers, please see [A Docker Container for dGPU](https://docs.nvidia.com/metropolis/deepstream/dev-guide/text/DS_docker_containers.html#a-docker-container-for-dgpu)
@@ -171,3 +181,21 @@ To run the container
   ```
   /opt/nvidia/deepstream/deepstream/user_additional_install.sh
   ```
+
+
+```
+python3 deepstream_test1_rtsp_in_rtsp_out.py \
+  -i rtsp://neubla-cctv-0000-0001:rhdxhd13@192.168.0.117:554/stream1 \
+  -g nvinfer
+```
+
+dev-00 에서
+
+```
+vlc rtsp://192.168.0.142:28554/ds-test --no-audio
+```
+
+```
+# /opt/nvidia/deepstream/deepstream-6.1/sources/deepstream_python_apps/apps/deepstream-rtsp-in-rtsp-out
+python3 deepstream_test1_rtsp_in_rtsp_out.py   -i rtsp://neubla-cctv-0000-0003:rhdxhd13@192.168.0.25:554/stream1  -g nvinfer
+```
